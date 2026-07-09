@@ -1,0 +1,18 @@
+{
+  "name": "@namcheai/openclaw-mcp-node",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bridge stdio MCP servers running on paired OpenClaw nodes to the gateway - no SSH, no open ports.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NamcheAI/openclaw-mcp-node.git"
+  },
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": {
+      "pluginApi": ">=2026.6.11",
+      "minGatewayVersion": "2026.6.11"
+    }
+  }
+}

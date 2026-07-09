@@ -1,0 +1,38 @@
+{
+  "id": "mcp-node",
+  "name": "MCP Node Proxy",
+  "description": "Run stdio MCP servers (e.g. safaridriver --mcp) on paired nodes and expose them to the gateway over the authenticated node channel.",
+  "enabledByDefault": false,
+  "commandAliases": [{ "name": "mcpnode" }],
+  "activation": {
+    "onStartup": true,
+    "onCommands": ["mcpnode"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "servers": {
+        "type": "object",
+        "description": "Stdio MCP servers this node may spawn, keyed by name. Only used on node hosts.",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["command"],
+          "properties": {
+            "command": { "type": "string" },
+            "args": { "type": "array", "items": { "type": "string" } },
+            "env": { "type": "object", "additionalProperties": { "type": "string" } },
+            "cwd": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "uiHints": {
+    "servers": {
+      "label": "MCP Servers",
+      "help": "Stdio MCP servers this node host may spawn, keyed by server name."
+    }
+  }
+}
